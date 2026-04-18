@@ -3,7 +3,7 @@
   --ink: #1f2d28;
   --muted: #5b6963;
   --line: #cbd9d2;
-  --paper: #edf5f1;
+  --paper: #e8f1ee;
   --white: #ffffff;
   --mint: #2f8f6a;
   --mint-dark: #126348;
@@ -11,9 +11,9 @@
   --amber: #c8922f;
   --cyan: #3b7f98;
   --soft: #e7f2ed;
-  --surface: rgba(255, 255, 255, 0.9);
-  --surface-strong: rgba(255, 255, 255, 0.96);
-  --shadow: 0 18px 42px rgba(38, 63, 55, 0.12);
+  --surface: rgba(255, 255, 255, 0.84);
+  --surface-strong: rgba(255, 255, 255, 0.92);
+  --shadow: 0 18px 46px rgba(38, 63, 55, 0.15);
 }
 
 * {
@@ -23,9 +23,11 @@
 body {
   margin: 0;
   min-height: 100vh;
+  position: relative;
   background:
-    linear-gradient(145deg, rgba(226, 242, 236, 0.96) 0%, rgba(245, 250, 247, 0.98) 38%, rgba(232, 242, 239, 0.96) 100%),
-    linear-gradient(110deg, rgba(47, 143, 106, 0.12) 0 20%, transparent 20% 48%, rgba(59, 127, 152, 0.1) 48% 70%, transparent 70% 100%);
+    linear-gradient(132deg, rgba(47, 143, 106, 0.2) 0 18%, transparent 18% 48%, rgba(59, 127, 152, 0.16) 48% 68%, transparent 68% 100%),
+    linear-gradient(28deg, transparent 0 56%, rgba(211, 95, 80, 0.1) 56% 69%, transparent 69% 100%),
+    linear-gradient(160deg, #dcece7 0%, #f8fbf8 42%, #e2efed 100%);
   color: var(--ink);
   font-family: Inter, "Segoe UI", system-ui, sans-serif;
   font-size: 17px;
@@ -35,13 +37,14 @@ body {
 body::before {
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
   background:
-    linear-gradient(rgba(18, 99, 72, 0.055) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(18, 99, 72, 0.045) 1px, transparent 1px);
-  background-size: 42px 42px;
-  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.72), rgba(0, 0, 0, 0.1));
+    linear-gradient(rgba(18, 99, 72, 0.075) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 99, 72, 0.055) 1px, transparent 1px),
+    repeating-linear-gradient(135deg, transparent 0 30px, rgba(200, 146, 47, 0.045) 30px 31px);
+  background-size: 46px 46px, 46px 46px, auto;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.24));
   content: "";
 }
 
@@ -52,6 +55,8 @@ select {
 }
 
 .shell {
+  position: relative;
+  z-index: 1;
   width: min(1440px, 100%);
   margin: 0 auto;
   padding: 28px;
