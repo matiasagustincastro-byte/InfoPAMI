@@ -1,0 +1,39 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pami-postgres
+    environment:
+      POSTGRES_DB: pami_local
+      POSTGRES_USER: pami
+      POSTGRES_PASSWORD: pami
+    ports:
+      - "55433:5432"
+    volumes:
+      - pami_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pami -d pami_local"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+    container_name: pami-api
+    environment:
+      DATABASE_URL: postgresql://pami:pami@postgres:5432/pami_local
+      CATALOG_PAGES: "https://datos.pami.org.ar/dataset?page=1,https://datos.pami.org.ar/dataset?page=2"
+      CKAN_API_URL: "https://datos.pami.org.ar/api/3/action"
+      INGEST_ON_STARTUP: "true"
+      SCHEDULER_HOUR: "3"
+      SCHEDULER_MINUTE: "15"
+    ports:
+      - "18080:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./frontend:/app/frontend:ro
+
+volumes:
+  pami_pgdata:

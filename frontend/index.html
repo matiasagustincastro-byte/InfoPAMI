@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>InfoPAMI</title>
+    <link rel="stylesheet" href="/assets/vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="/assets/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace">
+        <div class="brand-row">
+          <img
+            class="hero-photo"
+            src="https://images.pexels.com/photos/13871043/pexels-photo-13871043.jpeg?auto=compress&cs=tinysrgb&w=1800"
+            alt="Pareja de adultos mayores de más de 70 años sonriendo al aire libre"
+          />
+          <div class="hero-copy">
+            <p class="eyebrow">Consulta local con datos abiertos</p>
+            <h1>InfoPAMI</h1>
+          </div>
+          <button id="ingestBtn" class="primary-btn">Actualizar datos</button>
+        </div>
+
+        <section class="metrics" id="metrics"></section>
+
+        <section class="operations" aria-label="Aplicaciones operativas">
+          <article class="module module-wide">
+            <div class="module-head">
+              <div>
+                <p class="module-kicker">Medicamentos</p>
+                <h2>Buscador de cobertura y copago</h2>
+              </div>
+              <button id="exportMedicinesBtn" class="ghost-btn" type="button">Exportar medicamentos</button>
+            </div>
+            <div id="medicineSummary" class="mini-metrics"></div>
+            <div class="module-filters">
+              <select id="drugFilter" aria-label="Filtrar por droga">
+                <option value="">Todas las drogas</option>
+              </select>
+              <select id="laboratoryFilter" aria-label="Filtrar por laboratorio">
+                <option value="">Todos los laboratorios</option>
+              </select>
+              <select id="coverageFilter" aria-label="Filtrar por cobertura">
+                <option value="">Todas las coberturas</option>
+              </select>
+              <select id="copayFilter" aria-label="Filtrar por copago">
+                <option value="">Todos los copagos</option>
+              </select>
+              <button id="clearMedicineBtn" class="ghost-btn clear-search-btn" type="button">Limpiar consulta</button>
+            </div>
+            <div id="medicineCompare" class="compare-box"></div>
+            <div class="dual-bars medicine-layout">
+              <div>
+                <h3>Mas consumidos</h3>
+                <div id="medicineRanking" class="rank-list"></div>
+              </div>
+              <div>
+                <h3>Cobertura en mas consumidos</h3>
+                <div id="medicineCoverageChart" class="bar-list"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="module module-wide">
+            <div class="module-head">
+              <div>
+                <p class="module-kicker">Farmacias y vacunacion</p>
+              </div>
+              <button id="exportLocationsBtn" class="ghost-btn" type="button">Exportar operativo</button>
+            </div>
+            <div id="locationSummary" class="mini-metrics"></div>
+            <div class="module-filters location-filters">
+              <select id="locationKindFilter" aria-label="Filtrar tipo de efector">
+                <option value="all">Farmacias y vacunatorios</option>
+                <option value="farmacias">Solo farmacias</option>
+                <option value="vacunacion">Solo puntos de vacunacion</option>
+              </select>
+              <select id="locationProvinceFilter" aria-label="Filtrar por provincia">
+                <option value="">Todas las provincias</option>
+              </select>
+              <select id="locationLocalityFilter" aria-label="Filtrar por localidad">
+                <option value="">Todas las localidades</option>
+              </select>
+              <select id="locationUglFilter" aria-label="Filtrar por UGL">
+                <option value="">Todas las UGL</option>
+              </select>
+              <button id="clearLocationsBtn" class="ghost-btn clear-search-btn" type="button">Limpiar consulta</button>
+            </div>
+            <div class="map-layout">
+              <div id="locationsMap" class="local-map" role="img" aria-label="Efectores por provincia"></div>
+              <div id="mapLegend" class="map-legend"></div>
+            </div>
+            <div class="list-toggle-row">
+              <button id="toggleLocationsListBtn" class="ghost-btn" type="button">Mostrar resultados</button>
+            </div>
+            <div id="locationsList" class="compact-list"></div>
+          </article>
+
+          <article class="module module-wide">
+            <div class="module-head">
+              <div>
+                <p class="module-kicker">Prestadores</p>
+                <h2>Directorio por servicio</h2>
+              </div>
+            </div>
+            <div id="providerSummary" class="mini-metrics"></div>
+            <div class="module-filters provider-filters">
+              <select id="providerServiceFilter" aria-label="Filtrar por servicio">
+                <option value="">Filtrar por servicio</option>
+              </select>
+              <select id="providerProvinceFilter" aria-label="Filtrar por provincia">
+                <option value="">Todas las provincias</option>
+              </select>
+              <select id="providerLocalityFilter" aria-label="Filtrar por localidad">
+                <option value="">Todas las localidades</option>
+              </select>
+              <select id="providerZoneFilter" aria-label="Filtrar por zona">
+                <option value="">Todas las zonas</option>
+              </select>
+              <button id="clearProvidersBtn" class="ghost-btn clear-search-btn" type="button">Limpiar consulta</button>
+            </div>
+            <div class="map-layout">
+              <div id="providersMap" class="local-map" role="img" aria-label="Mapa local de prestadores por servicio y zona"></div>
+              <div id="providerMapLegend" class="map-legend"></div>
+            </div>
+            <div class="list-toggle-row">
+              <button id="toggleProvidersListBtn" class="ghost-btn" type="button">Mostrar resultados</button>
+            </div>
+            <div id="providersList" class="compact-list"></div>
+          </article>
+
+          <article class="module module-wide">
+            <div class="module-head">
+              <div>
+                <p class="module-kicker">Afiliados</p>
+              </div>
+            </div>
+            <div id="indicatorCards" class="mini-metrics"></div>
+            <div class="module-filters indicator-filters">
+              <select id="indicatorDatasetFilter" aria-label="Filtrar por conjunto">
+                <option value="">Todos los conjuntos</option>
+              </select>
+              <select id="indicatorCategoryFilter" aria-label="Filtrar por categoria">
+                <option value="">Comparar categorias</option>
+              </select>
+              <select id="indicatorAgeFilter" aria-label="Filtrar por edad">
+                <option value="">Todas las edades</option>
+              </select>
+              <select id="indicatorZoneFilter" aria-label="Filtrar por zona">
+                <option value="">Todas las zonas</option>
+              </select>
+              <select id="indicatorGraphFilter" aria-label="Seleccionar grafico">
+                <option value="ages">Graficar edades</option>
+                <option value="zones">Graficar zonas</option>
+                <option value="segments">Comparar categorias</option>
+                <option value="datasets">Graficar conjuntos</option>
+              </select>
+              <button id="clearIndicatorsBtn" class="ghost-btn clear-search-btn" type="button">Limpiar consulta</button>
+            </div>
+            <div class="dual-bars">
+              <div>
+                <h3 id="indicatorChartTitle">Edades</h3>
+                <div id="indicatorBars" class="bar-list"></div>
+              </div>
+              <div>
+                <h3>Comparativo por categoria</h3>
+                <div id="indicatorCategoryBars" class="bar-list"></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="module module-wide">
+            <div class="module-head">
+              <div>
+                <p class="module-kicker">Campañas</p>
+                <h2>Campañas de vacunacion</h2>
+              </div>
+            </div>
+            <div id="campaignCards" class="mini-metrics"></div>
+            <div class="module-filters campaign-filters">
+              <select id="campaignProvinceFilter" aria-label="Filtrar campanas por provincia">
+                <option value="">Todas las provincias</option>
+              </select>
+              <select id="campaignZoneFilter" aria-label="Filtrar campanas por zona">
+                <option value="">Todas las zonas</option>
+              </select>
+              <button id="clearCampaignsBtn" class="ghost-btn clear-search-btn" type="button">Limpiar consulta</button>
+            </div>
+            <div class="map-layout">
+              <div id="campaignMap" class="local-map" role="img" aria-label="Mapa local de puntos de vacunacion"></div>
+              <div id="campaignMapLegend" class="map-legend"></div>
+            </div>
+            <div class="dual-bars">
+              <div>
+                <h3>Puntos por zona</h3>
+                <div id="campaignPointBars" class="bar-list"></div>
+              </div>
+              <div>
+                <h3>Dosis por periodo</h3>
+                <div id="campaignYearBars" class="bar-list"></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+      </section>
+    </main>
+
+    <template id="metricTemplate">
+      <button class="metric" type="button">
+        <span class="metric-topic"></span>
+        <strong class="metric-records"></strong>
+        <small class="metric-detail"></small>
+      </button>
+    </template>
+
+    <script src="/assets/vendor/leaflet/leaflet.js"></script>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>

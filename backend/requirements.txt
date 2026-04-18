@@ -1,0 +1,11 @@
+apscheduler==3.10.4
+beautifulsoup4==4.12.3
+charset-normalizer==3.3.2
+fastapi==0.115.6
+httpx==0.28.1
+openpyxl==3.1.5
+psycopg[binary,pool]==3.2.3
+python-dotenv==1.0.1
+python-slugify==8.0.4
+uvicorn[standard]==0.34.0
+xlrd==2.0.1
