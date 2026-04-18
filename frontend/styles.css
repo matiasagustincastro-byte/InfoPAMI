@@ -11,9 +11,9 @@
   --amber: #c8922f;
   --cyan: #3b7f98;
   --soft: #e7f2ed;
-  --surface: rgba(255, 255, 255, 0.84);
-  --surface-strong: rgba(255, 255, 255, 0.92);
-  --shadow: 0 18px 46px rgba(38, 63, 55, 0.15);
+  --surface: rgba(255, 255, 255, 0.8);
+  --surface-strong: rgba(255, 255, 255, 0.9);
+  --shadow: 0 22px 56px rgba(33, 61, 52, 0.16);
 }
 
 * {
@@ -25,9 +25,10 @@ body {
   min-height: 100vh;
   position: relative;
   background:
-    linear-gradient(132deg, rgba(47, 143, 106, 0.2) 0 18%, transparent 18% 48%, rgba(59, 127, 152, 0.16) 48% 68%, transparent 68% 100%),
-    linear-gradient(28deg, transparent 0 56%, rgba(211, 95, 80, 0.1) 56% 69%, transparent 69% 100%),
-    linear-gradient(160deg, #dcece7 0%, #f8fbf8 42%, #e2efed 100%);
+    linear-gradient(132deg, rgba(47, 143, 106, 0.26) 0 16%, transparent 16% 45%, rgba(59, 127, 152, 0.2) 45% 66%, transparent 66% 100%),
+    linear-gradient(28deg, transparent 0 52%, rgba(211, 95, 80, 0.14) 52% 65%, transparent 65% 100%),
+    linear-gradient(112deg, rgba(200, 146, 47, 0.12) 0 9%, transparent 9% 100%),
+    linear-gradient(160deg, #d7e8e3 0%, #fbfdfb 43%, #deeeec 100%);
   color: var(--ink);
   font-family: Inter, "Segoe UI", system-ui, sans-serif;
   font-size: 17px;
@@ -45,6 +46,19 @@ body::before {
     repeating-linear-gradient(135deg, transparent 0 30px, rgba(200, 146, 47, 0.045) 30px 31px);
   background-size: 46px 46px, 46px 46px, auto;
   mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.82), rgba(0, 0, 0, 0.24));
+  content: "";
+}
+
+body::after {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(90deg, rgba(18, 99, 72, 0.04) 0 1px, transparent 1px 18px),
+    linear-gradient(120deg, transparent 0 18%, rgba(255, 255, 255, 0.5) 18% 19%, transparent 19% 100%),
+    linear-gradient(120deg, transparent 0 74%, rgba(18, 99, 72, 0.08) 74% 75%, transparent 75% 100%);
+  mix-blend-mode: multiply;
   content: "";
 }
 
@@ -73,6 +87,7 @@ select {
 .metric {
   border: 1px solid var(--line);
   background: var(--surface-strong);
+  backdrop-filter: blur(14px) saturate(1.08);
   box-shadow: var(--shadow);
 }
 
@@ -255,8 +270,9 @@ select:focus {
   border: 1px solid rgba(157, 183, 171, 0.72);
   border-radius: 8px;
   background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(249, 253, 251, 0.9)),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.9), rgba(247, 252, 250, 0.78)),
     var(--surface);
+  backdrop-filter: blur(12px) saturate(1.06);
   box-shadow: var(--shadow);
   padding: 18px;
   min-width: 0;
